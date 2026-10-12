@@ -1,0 +1,110 @@
+<div class="products-container">
+
+  <h1>Products</h1>
+
+  <div class="product-form">
+
+    <h2>{{ editingProduct ? 'Edit Product' : 'Add Product' }}</h2>
+
+    <input
+      type="text"
+      [(ngModel)]="product.name"
+      placeholder="Product name"
+    />
+
+    <input
+      type="number"
+      [(ngModel)]="product.price"
+      placeholder="Price"
+    />
+
+    <input
+      type="number"
+      [(ngModel)]="product.quantity"
+      placeholder="Quantity"
+    />
+
+    <input
+      type="text"
+      [(ngModel)]="product.category"
+      placeholder="Category"
+    />
+
+    <button
+      *ngIf="!editingProduct"
+      type="button"
+      (click)="addProduct()">
+      Add Product
+    </button>
+
+    <button
+      *ngIf="editingProduct"
+      type="button"
+      (click)="updateProduct()">
+      Update Product
+    </button>
+
+    <button
+      *ngIf="editingProduct"
+      type="button"
+      (click)="cancelEdit()">
+      Cancel
+    </button>
+
+    <p>
+      {{ productMessage }}
+    </p>
+
+  </div>
+
+  <hr>
+
+  <h2>Product List</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="productSearch"
+    placeholder="Search products"
+  />
+
+  <select [(ngModel)]="selectedCategory">
+    <option value="">All Categories</option>
+
+    <option
+      *ngFor="let category of categories"
+      [value]="category">
+      {{ category }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="selectedSort">
+    <option value="">Sort By</option>
+    <option value="lowToHigh">Price: Low to High</option>
+    <option value="highToLow">Price: High to Low</option>
+  </select>
+
+  <div
+    class="product-card"
+    *ngFor="let product of filteredProducts">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>Price: ₹{{ product.price }}</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    <p>Quantity: {{ product.quantity }}</p>
+
+    <p>
+      {{ getStockStatus(product.quantity) }}
+    </p>
+
+    <button
+      type="button"
+      (click)="editProduct(product)">
+      Edit
+    </button>
+
+  </div>
+
+</div>

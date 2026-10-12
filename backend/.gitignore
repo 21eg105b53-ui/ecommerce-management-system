@@ -1,0 +1,70 @@
+
+# ==========================================
+# Angular compiled output
+# ==========================================
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/frontend/dist/
+/frontend/.angular/
+
+# ==========================================
+# Node.js dependencies and logs
+# ==========================================
+/node_modules
+/frontend/node_modules/
+npm-debug.log
+yarn-error.log
+
+# ==========================================
+# Java / Spring Boot build output
+# ==========================================
+/backend/target/
+
+# ==========================================
+# Sensitive configuration - Oracle credentials
+# ==========================================
+/backend/src/main/resources/application.properties
+
+# Environment files and secrets
+.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# ==========================================
+# Visual Studio Code
+# ==========================================
+.vscode/
+.history/
+
+# ==========================================
+# Angular and other caches
+# ==========================================
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# ==========================================
+# System files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini

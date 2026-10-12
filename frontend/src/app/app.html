@@ -1,0 +1,436 @@
+<div class="register-container">
+
+  <h1>Login</h1>
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <label for="loginEmail">
+      Email
+    </label>
+
+    <input
+      id="loginEmail"
+      type="email"
+      name="loginEmail"
+      formControlName="email"
+      placeholder="Enter your email"
+      required
+    />
+
+    <label for="loginPassword">
+      Password
+    </label>
+
+    <input
+      id="loginPassword"
+      type="password"
+      name="loginPassword"
+      formControlName="password"
+      placeholder="Enter your password"
+      required
+    />
+
+    <button type="submit">
+      Login
+    </button>
+
+    <button
+      type="button"
+      (click)="logout()">
+      Logout
+    </button>
+
+
+  <p>
+    {{ loginMessage }}
+  </p>
+</form>
+</div>
+
+<div class="navbar">
+
+  <div class="logo">
+    E-Commerce
+  </div>
+
+  <div class="nav-links">
+
+    <a href="#">
+      Home
+    </a>
+
+    <a href="#">
+      Products
+    </a>
+
+    <a href="#">
+      Users
+    </a>
+
+    <a href="#">
+      Cart
+    </a>
+
+  </div>
+
+</div>
+
+<div class="register-container">
+
+  <h1>Create Account</h1>
+<form [formGroup]="userForm" (ngSubmit)="addUser()">
+
+  <label for="name">Name</label>
+
+  <input
+    id="name"
+    type="text"
+    formControlName="name"
+    placeholder="Enter your name"
+  />
+
+  <label for="email">Email</label>
+
+  <input
+    id="email"
+    type="email"
+    formControlName="email"
+    placeholder="Enter your email"
+  />
+
+  <label for="password">Password</label>
+
+  <input
+    id="password"
+    type="password"
+    formControlName="password"
+    placeholder="Enter your password"
+  />
+
+  <button type="submit">
+    Register
+  </button>
+
+</form>
+
+<p>
+  {{ message }}
+</p>
+ 
+</div>
+
+<div class="users-container">
+  <h2>Registered Users</h2>
+  <button
+    type="button"
+    (click)="deleteAllUsers()">
+    Delete All Users
+  </button>
+  <table>
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      @for (user of users; track user.userId) {
+
+        <tr>
+
+          <td>
+            {{ user.userId }}
+          </td>
+
+          <td>
+            {{ user.name || '-' }}
+          </td>
+
+          <td>
+            {{ user.email || '-' }}
+          </td>
+
+          <td>
+            {{ user.role || '-' }}
+          </td>
+
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="register-container">
+
+  <h1>
+    {{ editingProduct ? 'Modify Product' : 'Add Product' }}
+  </h1>
+
+  <form
+    (ngSubmit)="editingProduct ? updateProduct() : addProduct()">
+
+    <label for="productName">
+      Product Name
+    </label>
+
+    <input
+      id="productName"
+      type="text"
+      name="productName"
+      [(ngModel)]="product.name"
+      placeholder="Enter product name"
+      required
+    />
+
+    @if (product.name.length > 0 &&!product.name.trim()) {
+      <p class="error-message">
+        Product name cannot contain only spaces.
+      </p>
+    }
+
+    <label for="price">
+      Price
+    </label>
+
+    <input
+      id="price"
+      type="number"
+      name="price"
+      [(ngModel)]="product.price"
+      placeholder="Enter price"
+      min="1"
+      required
+    />
+
+    <label for="quantity">
+      Quantity
+    </label>
+
+    <input
+      id="quantity"
+      type="number"
+      name="quantity"
+      [(ngModel)]="product.quantity"
+      placeholder="Enter quantity"
+      min="0"
+      required
+    />
+
+    @if (product.quantity < 0) {
+      <p class="error-message">
+        Quantity cannot be negative.
+      </p>
+
+    }
+
+    <label for="category">
+      Category
+    </label>
+
+    <input
+      id="category"
+      type="text"
+      name="category"
+      [(ngModel)]="product.category"
+      placeholder="Enter category"
+      required
+    />
+    <button type="submit">
+      {{ editingProduct ? 'Update Product' : 'Add Product' }}
+    </button>
+
+    @if (editingProduct) {
+      <button
+        type="button"
+        (click)="cancelEdit()">
+        Cancel
+      </button>
+    }
+
+  </form>
+  <p>
+    {{ productMessage }}
+  </p>
+
+</div>
+<div class="users-container">
+  <h2>Products</h2>
+  <input
+    type="text"
+    name="productSearch"
+    [(ngModel)]="productSearch"
+    placeholder="Search products..."
+  />
+
+  <select
+    name="selectedCategory"
+    [(ngModel)]="selectedCategory">
+    <option value="">
+      All Categories
+    </option>
+
+    @for (category of categories; track category) {
+      <option [value]="category">
+        {{ category }}
+      </option>
+    }
+
+  </select>
+  <select
+    name="selectedSort"
+    [(ngModel)]="selectedSort">
+
+    <option value="">
+      Default Order
+    </option>
+
+    <option value="lowToHigh">
+      Price: Low → High
+    </option>
+
+    <option value="highToLow">
+      Price: High → Low
+    </option>
+
+  </select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Stock Status</th>
+        <th>Category</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      @for (
+        product of filteredProducts;
+        track product.productId
+      ) {
+        <tr>
+          <td>
+            {{ product.productId }}
+          </td>
+
+          <td>
+            {{ product.name || '-' }}
+          </td>
+
+          <td>
+            ₹{{ product.price }}
+          </td>
+
+          <td>
+            {{ product.quantity }}
+          </td>
+
+          <td>
+            {{ getStockStatus(product.quantity) }}
+          </td>
+
+          <td>
+            {{ product.category || '-' }}
+          </td>
+
+          <td>
+            <button
+              type="button"
+              (click)="editProduct(product)">
+              Modify
+            </button>
+
+            <button
+              type="button"
+              (click)="addToCart(product)">
+              Add to Cart
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="users-container">
+  <h2>Cart</h2>
+  @if (cart.length == 0) {
+    <p> Cart is empty. </p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of cart; track item.productId ) {
+          <tr>
+            <td>
+              {{ item.name }}
+            </td>
+
+            <td>
+              ₹{{ item.price }}
+            </td>
+
+            <td>
+              <button
+                type="button"
+                (click)="decreaseQuantity(item.productId)">
+              </button>
+
+              <span>
+                {{ item.quantity }}
+              </span>
+
+              <button
+                type="button"
+                (click)="increaseQuantity(item.productId)">
+              </button>
+
+            </td>
+
+            <td>
+              ₹{{ item.price * item.quantity }}
+            </td>
+
+            <td>
+              <button
+                type="button"
+                (click)="removeFromCart(item.productId)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+
+    </tbody>
+    </table>
+    <h3>
+      Total: ₹{{cartTotal }}
+    </h3>
+    @if (cartMessage) {
+
+  <p class="error-message">
+    {{ cartMessage }}
+  </p>
+
+}
+<button
+type="button"
+(click)="clearCart()">
+ Clear Cart
+</button>
+  }
+</div>
